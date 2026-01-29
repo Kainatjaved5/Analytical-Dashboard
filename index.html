@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Enterprise Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="aesthetic-body">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar aesthetic-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo aesthetic-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" class="logo-icon">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="32" height="32" rx="12" fill="url(#logoGradient)"/>
+                    <path d="M8 16L14 10L14 22L8 16Z" fill="white" opacity="0.9"/>
+                    <path d="M18 16L24 10L24 22L18 16Z" fill="white" opacity="0.9"/>
+                </svg>
+                <span class="logo-text">Analytics</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="#" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 3h14v14H3z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M7 7h6v6H7z" fill="currentColor"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 12l4-4 4 4 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 7h14M3 12h10M3 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 6v4l2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Insights</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 1v6M10 13v6M1 10h6M13 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content aesthetic-main">
+        <!-- Header -->
+        <header class="header aesthetic-header">
+            <div class="header-left">
+                <h1 class="page-title">Analytics Dashboard</h1>
+                <p class="page-subtitle">Real-time insights and performance metrics</p>
+            </div>
+            <div class="header-right">
+                <div class="date-range-selector">
+                    <select id="dateRange" class="date-select">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="365">Last year</option>
+                    </select>
+                </div>
+                <button class="refresh-btn" id="refreshBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M1 8a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 1v7l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-section aesthetic-section">
+            <div class="kpi-grid">
+                <div class="kpi-card aesthetic-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon aesthetic-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-trend positive">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Total Users</h3>
+                        <div class="kpi-value" data-target="45231">0</div>
+                        <p class="kpi-subtitle">vs last month</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card aesthetic-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon aesthetic-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-trend positive">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>+8.3%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Revenue</h3>
+                        <div class="kpi-value" data-target="894567">$0</div>
+                        <p class="kpi-subtitle">vs last month</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card aesthetic-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon aesthetic-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-trend negative">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 12l4-4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>-2.1%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Growth Rate</h3>
+                        <div class="kpi-value" data-target="23.8">0%</div>
+                        <p class="kpi-subtitle">vs last month</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card aesthetic-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon aesthetic-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-trend positive">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>+15.7%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Conversions</h3>
+                        <div class="kpi-value" data-target="3421">0</div>
+                        <p class="kpi-subtitle">vs last month</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section aesthetic-section">
+            <div class="charts-grid">
+                <!-- Line Chart -->
+                <div class="chart-card aesthetic-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue Trends</h3>
+                        <div class="chart-controls">
+                            <button class="chart-control-btn active" data-period="daily">Daily</button>
+                            <button class="chart-control-btn" data-period="weekly">Weekly</button>
+                            <button class="chart-control-btn" data-period="monthly">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="chart-card aesthetic-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Traffic Sources</h3>
+                        <button class="chart-menu-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="8" r="1" fill="currentColor"/>
+                                <circle cx="8" cy="3" r="1" fill="currentColor"/>
+                                <circle cx="8" cy="13" r="1" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="chart-card aesthetic-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Device Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="deviceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Area Chart -->
+                <div class="chart-card aesthetic-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">User Engagement</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Analytics -->
+        <section class="analytics-section aesthetic-section">
+            <div class="analytics-grid">
+                <!-- User Behavior -->
+                <div class="analytics-card aesthetic-card">
+                    <div class="analytics-header">
+                        <h3 class="analytics-title">User Behavior</h3>
+                        <button class="analytics-expand-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="behavior-metrics">
+                            <div class="behavior-item">
+                                <span class="behavior-label">Avg. Session Duration</span>
+                                <span class="behavior-value">4m 32s</span>
+                            </div>
+                            <div class="behavior-item">
+                                <span class="behavior-label">Pages per Session</span>
+                                <span class="behavior-value">3.8</span>
+                            </div>
+                            <div class="behavior-item">
+                                <span class="behavior-label">Bounce Rate</span>
+                                <span class="behavior-value">42.3%</span>
+                            </div>
+                            <div class="behavior-item">
+                                <span class="behavior-label">New vs Returning</span>
+                                <span class="behavior-value">68% / 32%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="analytics-card aesthetic-card">
+                    <div class="analytics-header">
+                        <h3 class="analytics-title">Performance Metrics</h3>
+                        <button class="analytics-expand-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="performance-metrics">
+                            <div class="performance-item">
+                                <span class="performance-label">Page Load Time</span>
+                                <span class="performance-value good">1.2s</span>
+                            </div>
+                            <div class="performance-item">
+                                <span class="performance-label">Server Response</span>
+                                <span class="performance-value good">245ms</span>
+                            </div>
+                            <div class="performance-item">
+                                <span class="performance-label">Uptime</span>
+                                <span class="performance-value excellent">99.9%</span>
+                            </div>
+                            <div class="performance-item">
+                                <span class="performance-label">Error Rate</span>
+                                <span class="performance-value good">0.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion Funnel -->
+                <div class="analytics-card aesthetic-card">
+                    <div class="analytics-header">
+                        <h3 class="analytics-title">Conversion Funnel</h3>
+                        <button class="analytics-expand-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="funnel-steps">
+                            <div class="funnel-step">
+                                <div class="funnel-bar" style="width: 100%"></div>
+                                <div class="funnel-info">
+                                    <span class="funnel-label">Visitors</span>
+                                    <span class="funnel-value">45,231</span>
+                                </div>
+                            </div>
+                            <div class="funnel-step">
+                                <div class="funnel-bar" style="width: 68%"></div>
+                                <div class="funnel-info">
+                                    <span class="funnel-label">Sign-ups</span>
+                                    <span class="funnel-value">30,757</span>
+                                </div>
+                            </div>
+                            <div class="funnel-step">
+                                <div class="funnel-bar" style="width: 42%"></div>
+                                <div class="funnel-info">
+                                    <span class="funnel-label">Active Users</span>
+                                    <span class="funnel-value">19,017</span>
+                                </div>
+                            </div>
+                            <div class="funnel-step">
+                                <div class="funnel-bar" style="width: 15%"></div>
+                                <div class="funnel-info">
+                                    <span class="funnel-label">Conversions</span>
+                                    <span class="funnel-value">6,785</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
